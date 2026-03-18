@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ScrollViewBug.ViewModels"
+             x:Class="ScrollViewBug.MainPage"
+             Title="ScrollView Shrink Bug">
+
+    <Grid RowDefinitions="Auto,*" Padding="10">
+        <!-- Control Buttons -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,*,*" ColumnSpacing="5" RowSpacing="10">
+            <Button Grid.Column="0"
+                    Text="Load Day 1 (5 items)"
+                    Command="{Binding LoadDay1Command}"
+                    FontSize="12" />
+            <Button Grid.Column="1"
+                    Text="Load Day 2 (0-1 items)"
+                    Command="{Binding LoadDay2Command}"
+                    FontSize="12" />
+            <Label Grid.Column="2"
+                   Text="{Binding CurrentDay}"
+                   VerticalOptions="Center"
+                   FontSize="12" />
+        </Grid>
+
+        <!-- Diary ScrollView -->
+        <ScrollView Grid.Row="1" x:Name="DiaryScrollView">
+            <VerticalStackLayout x:Name="mealSectionsLayout"
+                                BindableLayout.ItemsSource="{Binding MealSections}"
+                                Spacing="10"
+                                Padding="0,10">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:MealSection">
+                        <Border StrokeShape="RoundRectangle 8"
+                                Stroke="LightGray"
+                                StrokeThickness="1"
+                                Padding="10">
+                            <Grid RowDefinitions="Auto,Auto" RowSpacing="10">
+                                <!-- Header -->
+                                <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                    <Label Grid.Column="0"
+                                           Text="{Binding Name}"
+                                           FontSize="16"
+                                           FontAttributes="Bold" />
+                                    <Label Grid.Column="1"
+                                           Text="{Binding TotalCalories, StringFormat='{0:F0} cal'}"
+                                           FontSize="14" />
+                                </Grid>
+
+                                <!-- Food Items -->
+                                <VerticalStackLayout Grid.Row="1"
+                                                    BindableLayout.ItemsSource="{Binding Foods}"
+                                                    Spacing="5">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:FoodEntry">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Padding="5,2">
+                                                <Label Grid.Column="0"
+                                                       Text="{Binding Name}"
+                                                       FontSize="12" />
+                                                <Label Grid.Column="1"
+                                                       Text="{Binding Calories, StringFormat='{0:F0}'}"
+                                                       FontSize="12" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>
